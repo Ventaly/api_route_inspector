@@ -1,0 +1,28 @@
+# fastapi_route_inspector.py
+from fastapi import FastAPI
+import importlib
+
+def display_api_routes(app: FastAPI):
+    """
+    显示FastAPI应用的所有路由信息
+    
+    参数:
+        app (FastAPI): FastAPI应用实例
+    """
+    print(f"{'方法':<10} {'路径':<30} {'路由名称'}")
+    print("-" * 50)
+    for route in app.routes:
+        methods = ",".join(route.methods)
+        print(f"{methods:<10} {route.path:<30} {route.name}")
+
+if __name__ == "__main__":
+    # 配置你的应用入口模块和变量名
+    module_name = "main"
+    app_var = "app"
+
+    # 动态导入模块并获取应用实例
+    module = importlib.import_module(module_name)
+    app = getattr(module, app_var)
+
+    # 显示所有API路由
+    display_api_routes(app)
